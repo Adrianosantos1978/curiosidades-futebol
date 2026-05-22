@@ -1,0 +1,350 @@
+/* ==========================================================================
+   VARIÁVEIS DE DESIGN (Paleta de Cores e Tipografia)
+   ========================================================================== */
+:root {
+    --bg-color: #f4edd2;          /* Bege creme texturizado */
+    --text-main: #2b261f;         /* Preto lavado / Marrom escuro */
+    --text-muted: #5a5245;        /* Tom médio para subtítulos e datas */
+    --accent-green: #2d5a27;      /* Verde grama fosco clássico */
+    --accent-leather: #8c431d;    /* Marrom couro antigo */
+    --border-color: #3d352a;      /* Linhas divisórias escuras */
+    
+    --font-title: 'Playfair Display', Georgia, serif;
+    --font-body: 'PT Sans', Helvetica, sans-serif;
+    --font-mono: 'Courier Prime', monospace;
+}
+
+/* ==========================================================================
+   RESET E CONFIGURAÇÃO GLOBAL
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    padding: 20px;
+    /* Suave textura de papel de jornal */
+    background-image: radial-gradient(var(--border-color) 0.5px, transparent 0.5px), radial-gradient(var(--border-color) 0.5px, var(--bg-color) 0.5px);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    opacity: 0.98;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    min-height: 70vh;
+}
+
+/* ==========================================================================
+   CABEÇALHO RETRÔ (Estilo Imprensa Antiga)
+   ========================================================================== */
+.main-header {
+    max-width: 1100px;
+    margin: 0 auto 30px auto;
+    text-align: center;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 10px 0;
+}
+
+.date-badge, .price-badge {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    border: 1px solid var(--border-color);
+    padding: 5px 10px;
+}
+
+.site-title {
+    font-family: var(--font-title);
+    font-size: 3.5rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin: 10px 0;
+    flex-grow: 1;
+    text-align: center;
+}
+
+/* Linhas de Estilo Jornalístico */
+.double-line {
+    border: none;
+    border-top: 4px double var(--border-color);
+    margin: 5px 0 15px 0;
+}
+
+.single-line {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 15px 0;
+}
+
+/* Navegação e Filtros */
+.nav-filters {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 5px 15px;
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover, .nav-btn.active {
+    color: var(--bg-color);
+    background-color: var(--accent-leather);
+}
+
+/* ==========================================================================
+   FEED DE HISTÓRIAS (Grid de Cards)
+   ========================================================================== */
+.grid-feed {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.story-card {
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 4px 4px 0px var(--border-color);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.story-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--border-color);
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--accent-green);
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.card-media-wrapper {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.card-media-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(0.3) contrast(1.1); /* Efeito vintage */
+    transition: transform 0.3s ease;
+}
+
+.card-media-wrapper:hover img {
+    transform: scale(1.05);
+}
+
+.card-title {
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.card-title:hover {
+    color: var(--accent-leather);
+    text-decoration: underline;
+}
+
+.card-subtitle {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+    flex-grow: 1;
+}
+
+/* ==========================================================================
+   SEÇÃO DO ARTIGO COMPLETO (SPA View)
+   ========================================================================== */
+.article-view {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+.back-btn {
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    font-family: var(--font-mono);
+    padding: 8px 16px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+    background-color: var(--border-color);
+    color: var(--bg-color);
+}
+
+.article-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.article-category {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    color: var(--accent-leather);
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.article-title {
+    font-family: var(--font-title);
+    font-size: 2.8rem;
+    line-height: 1.1;
+    margin: 15px 0;
+}
+
+.article-date {
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Container de mídia responsivo (Imagem ou Vídeo) */
+.article-media-container {
+    width: 100%;
+    border: 1px solid var(--border-color);
+    margin-bottom: 30px;
+    box-shadow: 6px 6px 0px var(--border-color);
+}
+
+.article-media-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: sepia(0.1);
+}
+
+/* Iframe do Youtube Responsivo */
+.video-responsive {
+    position: relative;
+    padding-bottom: 56.25%; /* Proporção 16:9 */
+    height: 0;
+    overflow: hidden;
+}
+
+.video-responsive iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.article-body-text {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+.article-body-text p {
+    margin-bottom: 20px;
+    text-indent: 30px; /* Recuo clássico de parágrafo de jornal */
+}
+
+/* ==========================================================================
+   RODAPÉ
+   ========================================================================== */
+.main-footer {
+    max-width: 1100px;
+    margin: 40px auto 10px auto;
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.footer-socials a {
+    color: var(--accent-leather);
+    text-decoration: none;
+    margin-left: 15px;
+    font-weight: bold;
+}
+
+.footer-socials a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE (Media Queries)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .site-title {
+        font-size: 2.3rem;
+    }
+    
+    .header-top {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .article-title {
+        font-size: 2rem;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .footer-socials a {
+        margin: 0 10px;
+    }
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FUTEBOL CURIOSO | Histórias do Futebol</title>
+    <!-- Fontes do Google: Serifada para títulos (Playfair) e Sans-serif para leitura (Fonts Retrô) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400..0,900;1,400..0,900&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Cabeçalho com Estilo de Jornal Clássico -->
+    <header class="main-header">
+      <div class="header-top">
+        <span class="date-badge">Edição Diária • Biguaçu</span>
+        <h1 class="site-title">FUTEBOL CURIOSO</h1>
+        <span class="price-badge">Crônicas do Futebol</span>
+      </div>
+      <hr class="double-line" />
+      <nav class="nav-filters">
+        <button class="nav-btn active" data-filter="todos">
+          Todas as Histórias
+        </button>
+        <button class="nav-btn" data-filter="nacional">Nacional</button>
+        <button class="nav-btn" data-filter="internacional">
+          Internacional
+        </button>
+        <button class="nav-btn" data-filter="copas">Copas do Mundo</button>
+      </nav>
+      <hr class="single-line" />
+    </header>
+
+    <!-- Área Principal da SPA -->
+    <main class="container">
+      <!-- SEÇÃO 1: Feed de Histórias (Cards) -->
+      <section id="feed-historias" class="grid-feed">
+        <!-- Os cards serão injetados dinamicamente via JavaScript -->
+      </section>
+
+      <!-- SEÇÃO 2: Leitura do Artigo Completo (Inicialmente oculta) -->
+      <section id="artigo-completo" class="article-view" style="display: none">
+        <!-- O conteúdo do artigo será injetado dinamicamente via JavaScript -->
+      </section>
+    </main>
+
+    <!-- Rodapé Retrô -->
+    <footer class="main-footer">
+      <hr class="single-line" />
+      <div class="footer-content">
+        <p>&copy; 2026 O Alforge Esportivo. Arquivo Histórico de Crônicas.</p>
+        <div class="footer-socials">
+          <a href="#" target="_blank">Instagram</a>
+          <a href="#" target="_blank">YouTube</a>
+          <a href="#" target="_blank">Canva Design</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@2.4.0/dist/purify.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
